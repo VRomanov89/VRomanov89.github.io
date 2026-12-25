@@ -308,5 +308,111 @@ const RECIPES = [
       ["yDBQxy9Hw1c", "New York Sour Cocktail Recipe", "Steve the Bartender", "3:02"],
       ["D-hCgKtMIAQ", "Making a New York Sour!", "Anders Erickson", "7:24"]
     ]
+  },
+  {
+    id: "old-fashioned", kind: "drinks", course: "Strong and smooth",
+    title: "Old fashioned",
+    intro: "Bourbon, a touch of sweetness and bitters, stirred cold over one big cube. Maple syrup dissolves instantly and suits the whiskey.",
+    photo: { src: "img/old-fashioned.jpg", focus: "50% 22%", alt: "Amber cocktail with ice and a curl of orange peel in a rocks glass on a wooden table", by: "Tomi Saputra", link: "https://unsplash.com/photos/a-dark-amber-cocktail-with-orange-peel-garnish-NFaDWUXM3mU" },
+    facts: [["Time", "3 min"], ["Glass", "Rocks, one large cube"], ["Strength", "1.5 to 2 standard drinks"]],
+    makes: [1, "drink", "drinks"],
+    versions: [
+      {
+        name: "Maple",
+        items: [
+          [60, "ml", "bourbon", 1],
+          [5, "ml", "maple syrup"],
+          [2, "dashes", "Angostura bitters"],
+          [null, "", "one large ice cube per glass, or a few regular ones"],
+          [1, "", "wide strip of orange peel, to garnish"]
+        ],
+        steps: [
+          "Pour the maple syrup and bitters into a rocks glass. Add the bourbon and stir until blended.",
+          "Add the ice and stir gently for 20 to 30 seconds, until the glass feels very cold.",
+          "Taste. If it is too strong, stir for another 10 seconds to melt a little more ice.",
+          "Hold the orange peel over the glass, coloured side down, and squeeze to spray its oils on the surface.",
+          "Rub the peel around the rim and drop it in."
+        ]
+      },
+      {
+        name: "Classic sugar",
+        items: [
+          [60, "ml", "bourbon", 1],
+          [5, "g", "sugar, about 1 tsp or 1 cube"],
+          [2, "dashes", "Angostura bitters"],
+          [5, "ml", "water"],
+          [null, "", "one large ice cube per glass, or a few regular ones"],
+          [1, "", "wide strip of orange peel, to garnish"]
+        ],
+        steps: [
+          "Put the sugar in a rocks glass. Add the bitters and water, then crush and stir until the sugar has mostly dissolved.",
+          "Pour in the bourbon and stir again.",
+          "Add the ice and stir gently for 20 to 30 seconds, until the glass feels very cold.",
+          "Hold the orange peel over the glass, coloured side down, and squeeze to spray its oils on the surface.",
+          "Rub the peel around the rim and drop it in."
+        ]
+      }
+    ],
+    tools: ["Rocks glass", "Jigger or measuring spoons", "Long spoon", "Vegetable peeler"],
+    guide: [
+      ["Bourbon", "This drink is almost all whiskey, so use one you enjoy on its own. Around 45% holds up well as the ice melts. Rye makes it drier and spicier."],
+      ["Maple syrup", "Use pure syrup. Dark syrup gives the most flavour. Start with 5 ml, since it is easier to add than to take away."],
+      ["Bitters", "Angostura is the standard, sold in most grocery stores. One small bottle lasts for years."],
+      ["Orange", "Choose a firm, unwaxed orange and take only the coloured peel. The white pith is bitter."]
+    ],
+    notes: [
+      ["Why stir", "Shaking clouds the drink and waters it down quickly. Stirring keeps it clear, silky and strong."],
+      ["For a group", "Mix 480 ml bourbon, 40 ml maple syrup and 16 dashes of bitters for eight. Pour over ice and stir each glass before serving."],
+      ["Easy upgrade", "Freeze water in a silicone mould for large cubes. They look better and melt more slowly."]
+    ],
+    videos: [
+      ["pdcrJ5V7YKM", "How I Make an Old Fashioned | the ONE cocktail you must know", "Anders Erickson", "5:32"],
+      ["MnEQpNUYhGE", "Old Fashioned Cocktail", "Preppy Kitchen", "4:29"],
+      ["9KbmOyGOQVA", "How I Perfected My Old Fashioned (5 Simple Tips)", "Steve the Bartender", "5:55"]
+    ]
+  },
+  {
+    id: "gold-rush", kind: "drinks", course: "Honey and lemon",
+    title: "Gold rush",
+    intro: "A whiskey sour made with honey instead of sugar. Three ingredients, no egg, and a rounder, richer taste. Created by T.J. Siegal at New York’s Milk & Honey bar.",
+    photo: { src: "img/gold-rush.jpg", focus: "50% 8%", alt: "Pale gold cocktail in a cut-crystal glass with a lemon twist, on a small wooden board", by: "Jonathan Borba", link: "https://unsplash.com/photos/a-glass-of-lemonade-sitting-on-top-of-a-table-YlAvkvZ-3jc", note: "Pictured: a similar lemon drink" },
+    facts: [["Time", "5 min"], ["Glass", "Rocks, over fresh ice"], ["Strength", "1.5 to 2 standard drinks"]],
+    makes: [1, "drink", "drinks"],
+    versions: [
+      {
+        name: "Classic",
+        items: [
+          [60, "ml", "bourbon", 1],
+          [22.5, "ml", "lemon juice, freshly squeezed and strained"],
+          [22.5, "ml", "honey syrup, 3 parts honey to 1 part hot water"],
+          [null, "", "ice, for shaking and serving"],
+          [1, "", "strip of lemon peel, to garnish"]
+        ],
+        steps: [
+          "Make the honey syrup: stir 3 tbsp honey with 1 tbsp hot water until loose and smooth, then let it cool. This is enough for two drinks.",
+          "Measure the bourbon, lemon juice and honey syrup into a shaker.",
+          "Fill the shaker two-thirds full with ice and shake hard for 15 to 20 seconds, until frosted.",
+          "Fill a rocks glass with fresh ice and strain the drink in.",
+          "Squeeze the lemon peel over the glass to spray its oils, then drop it in."
+        ]
+      }
+    ],
+    tools: ["Cocktail shaker or large jar with a tight lid", "Jigger or measuring spoons", "Strainer", "Citrus juicer"],
+    guide: [
+      ["Bourbon", "Any mid-priced bottle works, including the one you use for a New York sour or an old fashioned."],
+      ["Honey", "A mild honey such as clover keeps the drink balanced. Wildflower is stronger and more floral. Buckwheat can take over."],
+      ["Honey syrup", "Plain honey seizes up on ice, so always loosen it with hot water first. The syrup keeps for about two weeks in the fridge."],
+      ["Lemon juice", "Squeeze it the same day. One medium lemon is usually enough for two drinks."]
+    ],
+    notes: [
+      ["Adjusting the taste", "Lemons and honey vary. Too sharp? Add 5 ml of honey syrup. Too sweet? Add 5 ml of lemon."],
+      ["For a group", "Mix the bourbon, lemon and honey syrup a few hours ahead and chill. Shake two drinks at a time with ice."],
+      ["Same drink, other bottles", "Use gin instead of bourbon for a Bee’s Knees. A splash of smoky Scotch on top takes it towards a Penicillin."]
+    ],
+    videos: [
+      ["Sd_J_Oky-wU", "GOLD RUSH - Whiskey Sour x Bees Knees (ONLY 3-ingredients!)", "Steve the Bartender", "4:37"],
+      ["cw1auKW__v4", "Gold Rush 2 Ways Plus An Easy Hack For Your Sours", "The Educated Barfly", "8:47"],
+      ["im0VofhqeZI", "How to Make a Gold Rush Cocktail | Whiskey Guide", "Howcast", "1:48"]
+    ]
   }
 ];
