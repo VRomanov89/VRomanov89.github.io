@@ -262,5 +262,51 @@ const RECIPES = [
       ["Y4LH0FQlU8Q", "Jamie's Classic Cocktails | The Negroni", "Jamie Oliver", "3:09"],
       ["nh_3suGRbN8", "How to Make a Negroni | Cocktail Recipes", "Howcast", "3:37"]
     ]
+  },
+  {
+    id: "new-york-sour", kind: "drinks", course: "Tart and layered",
+    title: "New York sour",
+    intro: "A bourbon sour with a band of red wine floating on top. It looks like bar work, but the trick is just a spoon. No egg needed.",
+    photo: { src: "img/new-york-sour.jpg", focus: "50% 60%", alt: "Layered amber and red cocktail with foam and a dried citrus slice, in sunlight", by: "mae black", link: "https://unsplash.com/photos/a-small-glass-with-a-orange-slice-in-it-RTjwzhkoJqo", note: "Pictured with egg-white foam, which this recipe leaves out" },
+    facts: [["Time", "5 min"], ["Glass", "Rocks, over fresh ice"], ["Strength", "1.5 to 2 standard drinks"]],
+    makes: [1, "drink", "drinks"],
+    versions: [
+      {
+        name: "Classic",
+        items: [
+          [60, "ml", "bourbon", 1],
+          [30, "ml", "lemon juice, freshly squeezed and strained"],
+          [22.5, "ml", "simple syrup or maple syrup"],
+          [15, "ml", "dry red wine, to float", 1],
+          [null, "", "ice, for shaking and serving"],
+          [1, "", "strip of lemon peel, to garnish"]
+        ],
+        steps: [
+          "Measure the bourbon, lemon juice and syrup into a shaker.",
+          "Fill the shaker two-thirds full with ice and shake hard for 15 seconds, until frosted.",
+          "Fill a rocks glass with fresh ice and strain the drink in. Leave about 1.5 cm free at the top.",
+          "Hold a spoon upside down just above the surface, with its tip touching the inside of the glass.",
+          "Pour the wine very slowly over the back of the spoon, so it spreads and settles as a red layer.",
+          "Squeeze the lemon peel over the glass to spray its oils, then drop it in. Serve without stirring."
+        ]
+      }
+    ],
+    tools: ["Cocktail shaker or large jar with a tight lid", "Jigger or measuring spoons", "Strainer", "Spoon", "Citrus juicer"],
+    guide: [
+      ["Bourbon", "Any mid-priced bottle works. One around 45% stands up best to the lemon. Rye makes a drier, spicier drink."],
+      ["Red wine", "Use a dry, fruity red you would happily drink, such as Malbec, Merlot or Shiraz. You need only a tablespoon, so open the bottle you are serving with dinner."],
+      ["Lemon juice", "Squeeze it the same day. One medium lemon gives roughly enough for one or two drinks."],
+      ["Syrup", "Stir equal weights of sugar and hot water until clear. Maple syrup works straight from the bottle and suits the bourbon."]
+    ],
+    notes: [
+      ["If the wine sinks", "Pour more slowly and closer to the surface. The layer holds because the sweet drink below is denser than dry wine, so avoid sweet reds."],
+      ["Making several", "Mix the bourbon, lemon and syrup a few hours ahead and chill. Shake two at a time with ice, then float the wine in front of your guests."],
+      ["Adjusting the taste", "Too sharp? Add 5 ml of syrup. Too sweet? Add 5 ml of lemon. Taste before the wine goes on."]
+    ],
+    videos: [
+      ["Ufj528irxvc", "How to Make a New York Sour - Liquor.com", "Liquor.com", "1:36"],
+      ["yDBQxy9Hw1c", "New York Sour Cocktail Recipe", "Steve the Bartender", "3:02"],
+      ["D-hCgKtMIAQ", "Making a New York Sour!", "Anders Erickson", "7:24"]
+    ]
   }
 ];
