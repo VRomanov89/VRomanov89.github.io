@@ -5,6 +5,9 @@
 //   versions: one or more ways to make it. The page shows a switch if there are several.
 //   items:    [amount, unit, name]. Use null for "as needed" items.
 //   plan:     [stage, minutes, hands-on?] draws the schedule chart.
+//   Optional: photo (src, focus point, alt, by, link, note), facts, tools, guide (choosing ingredients),
+//   videos ([YouTube id, title, channel, length]). Without a plan, the page charts
+//   the drink by volume; a 1 at the end of an ingredient marks it as alcohol.
 const RECIPES = [
   {
     id: "pizza-dough", kind: "food", course: "Dough",
@@ -60,6 +63,204 @@ const RECIPES = [
       ["Using active dry yeast", "Stir it into the water, lukewarm, and wait 10 minutes until foamy. Use the same amount for the same-day dough and 2.5 g for the overnight dough."],
       ["If the dough springs back", "Cover it, wait 10 minutes and try again. The gluten needs time to relax."],
       ["Freezing", "Freeze the balls right after shaping. Thaw overnight in the fridge, then let them rise at room temperature before stretching."]
+    ]
+  },
+  {
+    id: "espresso-martini", kind: "drinks", course: "After dinner",
+    title: "Espresso martini",
+    intro: "Vodka, fresh coffee and coffee liqueur, shaken hard until it wears a thick, creamy foam.",
+    photo: { src: "img/espresso-martini.jpg", focus: "50% 4%", alt: "Espresso martini with thick pale foam and coffee beans, on a wooden bar", by: "Kike Salazar N", link: "https://unsplash.com/photos/clear-wine-glass-with-black-liquid-sui13fYo_NM" },
+    facts: [["Time", "5 min"], ["Glass", "Chilled coupe or martini"], ["Strength", "About 1.5 standard drinks"]],
+    makes: [1, "drink", "drinks"],
+    versions: [
+      {
+        name: "With espresso",
+        items: [
+          [50, "ml", "vodka", 1],
+          [30, "ml", "coffee liqueur, such as Kahlúa", 1],
+          [30, "ml", "espresso, freshly pulled (1 shot)"],
+          [10, "ml", "simple syrup"],
+          [null, "", "plenty of large, hard ice cubes"],
+          [3, "", "coffee beans, to garnish"]
+        ],
+        steps: [
+          "Put the glass in the freezer for at least 10 minutes, or fill it with ice water.",
+          "Measure the vodka, coffee liqueur and syrup into a shaker.",
+          "Pull the espresso and use it right away. Its crema helps build the foam.",
+          "Fill the shaker two-thirds full with ice. Add the hot espresso last, straight onto the ice, and seal at once.",
+          "Shake as hard as you can for 15 to 20 seconds, until the shaker is frosted and painful to hold.",
+          "Empty the glass. Strain quickly through the shaker’s strainer and a fine sieve, so the foam goes in with the drink.",
+          "Wait 20 seconds for the foam to rise and settle. Lay three coffee beans in the centre."
+        ]
+      },
+      {
+        name: "Moka or cold brew",
+        items: [
+          [50, "ml", "vodka", 1],
+          [30, "ml", "coffee liqueur, such as Kahlúa", 1],
+          [40, "ml", "strong moka coffee or cold brew concentrate"],
+          [10, "ml", "simple syrup"],
+          [null, "", "plenty of large, hard ice cubes"],
+          [3, "", "coffee beans, to garnish"]
+        ],
+        steps: [
+          "Put the glass in the freezer for at least 10 minutes, or fill it with ice water.",
+          "Brew the moka coffee as strong as you can, or measure out undiluted cold brew concentrate.",
+          "Measure the coffee, vodka, coffee liqueur and syrup into a shaker.",
+          "Shake without ice for 10 seconds. This coffee has no crema, so it needs the extra air.",
+          "Fill the shaker two-thirds full with ice and shake very hard for 20 seconds.",
+          "Empty the glass. Strain quickly through the shaker’s strainer and a fine sieve.",
+          "Wait 20 seconds for the foam to settle. Lay three coffee beans in the centre."
+        ]
+      }
+    ],
+    tools: ["Cocktail shaker", "Jigger", "Fine sieve", "Espresso machine, moka pot or cold brew"],
+    guide: [
+      ["Vodka", "Any clean, neutral 40% vodka works. The coffee covers subtle differences, so there is no need for an expensive bottle."],
+      ["Coffee liqueur", "Kahlúa is sweet and round. Mr Black is drier and tastes more of coffee; if you use it, raise the syrup to 15 ml."],
+      ["Coffee", "This is the drink’s main flavour. Use a medium or dark roast you enjoy on its own, and brew it just before shaking."],
+      ["Simple syrup", "Stir equal weights of sugar and hot water until clear. It keeps for about a month in the fridge."]
+    ],
+    notes: [
+      ["Thin foam", "The usual causes are old coffee, too little ice or a gentle shake. Fresh espresso and a harder shake fix most of it."],
+      ["Making several", "Shake no more than two at a time, or the foam suffers. Pre-mix the vodka, liqueur and syrup in a bottle and add fresh coffee per round."],
+      ["Serving late", "Each drink carries a full shot of coffee. Decaf espresso foams just as well after dinner."]
+    ],
+    videos: [
+      ["nyRjNfDKQw4", "How to Make an Espresso Martini (Perfect Every Time)", "Steve the Bartender", "2:22"],
+      ["q0ebbWwoI10", "Espresso Martini - 2 ways!", "Anders Erickson", "6:50"],
+      ["U4WJ7Ljy4K0", "The BEST Espresso Martini Recipe", "Preppy Kitchen", "3:44"]
+    ]
+  },
+  {
+    id: "amaretto-sour", kind: "drinks", course: "Sweet and sour",
+    title: "Amaretto sour",
+    intro: "Almond liqueur sharpened with fresh lemon and strong bourbon, under a silky foam. Based on bartender Jeffrey Morgenthaler’s version.",
+    photo: { src: "img/amaretto-sour.jpg", focus: "50% 38%", alt: "Amber sour cocktail with white foam and citrus peel in a cut rocks glass", by: "Poul Hoang", link: "https://unsplash.com/photos/a-close-up-of-a-drink-on-a-table-1Q1XtVgzo0I", note: "Pictured: a whiskey sour, its close relative" },
+    facts: [["Time", "5 min"], ["Glass", "Rocks, over fresh ice"], ["Strength", "About 1.5 standard drinks"]],
+    makes: [1, "drink", "drinks"],
+    versions: [
+      {
+        name: "With egg white",
+        items: [
+          [45, "ml", "amaretto", 1],
+          [22.5, "ml", "cask-strength bourbon", 1],
+          [30, "ml", "lemon juice, freshly squeezed and strained"],
+          [5, "ml", "rich simple syrup"],
+          [15, "ml", "pasteurized egg white"],
+          [null, "", "ice, for shaking and serving"],
+          [1, "", "lemon twist and brandied cherry, to garnish"]
+        ],
+        steps: [
+          "Put the amaretto, bourbon, lemon juice, syrup and egg white in a shaker with no ice.",
+          "Seal it firmly and shake hard for 15 seconds. This dry shake builds the foam. Hold the lid, since pressure can push it open.",
+          "Fill the shaker two-thirds full with ice and shake again for 12 to 15 seconds, until very cold.",
+          "Fill a rocks glass with fresh ice, ideally one large cube.",
+          "Strain through the shaker’s strainer and a fine sieve, tapping out the last of the foam.",
+          "Twist the lemon peel over the glass to spray its oils, then drop it in with the cherry."
+        ]
+      },
+      {
+        name: "Egg-free",
+        items: [
+          [45, "ml", "amaretto", 1],
+          [22.5, "ml", "cask-strength bourbon", 1],
+          [30, "ml", "lemon juice, freshly squeezed and strained"],
+          [5, "ml", "rich simple syrup"],
+          [20, "ml", "aquafaba, the liquid from unsalted canned chickpeas"],
+          [null, "", "ice, for shaking and serving"],
+          [1, "", "lemon twist and brandied cherry, to garnish"]
+        ],
+        steps: [
+          "Put the amaretto, bourbon, lemon juice, syrup and aquafaba in a shaker with no ice.",
+          "Seal it firmly and shake hard for 20 seconds. Aquafaba needs a little longer than egg white to foam.",
+          "Fill the shaker two-thirds full with ice and shake again for 12 to 15 seconds, until very cold.",
+          "Fill a rocks glass with fresh ice, ideally one large cube.",
+          "Strain through the shaker’s strainer and a fine sieve, tapping out the last of the foam.",
+          "Twist the lemon peel over the glass to spray its oils, then drop it in with the cherry."
+        ]
+      }
+    ],
+    tools: ["Cocktail shaker", "Jigger", "Fine sieve", "Citrus juicer", "Vegetable peeler"],
+    guide: [
+      ["Amaretto", "Disaronno is the easy choice. Luxardo is a little drier with more almond. Most are made from fruit stones or almonds, so check the label if a guest has a nut allergy."],
+      ["Bourbon", "A strong bottle, 50% or more, keeps the drink from turning syrupy. With a regular 40% bourbon, use 30 ml."],
+      ["Lemon juice", "Squeeze it the same day. Bottled juice and sour mix are what gave this drink its bad name."],
+      ["Rich syrup", "Stir two parts sugar into one part hot water by weight until clear. It keeps for about a month in the fridge."],
+      ["Egg white", "Carton pasteurized egg white is the safest pick and easy to measure. One large egg white is about 30 ml, enough for two."]
+    ],
+    notes: [
+      ["Too sweet or too sharp", "Amaretto brands vary. Leave out the syrup first and taste, then add it back a little at a time."],
+      ["Serving egg white", "Tell guests it is there. Offer the egg-free version to anyone who is pregnant, has an egg allergy or has a weakened immune system."],
+      ["Making several", "Mix everything except the egg white and ice a few hours ahead and chill it. Add the egg white per round and shake two at a time."]
+    ],
+    videos: [
+      ["fuatIbQc4Uc", "Amaretto Sour Cocktail Recipe - Jeffrey Morgenthaler's Method", "Steve the Bartender", "3:09"],
+      ["_nIr7E-cMOs", "Let's talk about the AMARETTO SOUR", "Anders Erickson", "9:08"],
+      ["LJkdoA-qSgE", "Amaretto Sour", "How To Drink", "3:25"]
+    ]
+  },
+  {
+    id: "negroni", kind: "drinks", course: "Before dinner",
+    title: "Negroni",
+    intro: "Equal parts gin, Campari and sweet vermouth. Bitter, bright and strong, with nothing to shake.",
+    photo: { src: "img/negroni.jpg", focus: "50% 72%", alt: "Red Negroni with a wide orange peel in a cut-crystal glass on a copper bar cart", by: "Sebastian Coman Photography", link: "https://unsplash.com/photos/clear-drinking-glass-with-orange-juice-on-brown-wooden-table-hVJB7h_IBco" },
+    facts: [["Time", "3 min"], ["Glass", "Rocks, one large cube"], ["Strength", "About 1.5 standard drinks"]],
+    makes: [1, "drink", "drinks"],
+    versions: [
+      {
+        name: "Stirred",
+        items: [
+          [30, "ml", "London dry gin", 1],
+          [30, "ml", "Campari", 1],
+          [30, "ml", "sweet red vermouth", 1],
+          [null, "", "ice, for stirring, plus one large cube to serve"],
+          [1, "", "wide strip of orange peel, to garnish"]
+        ],
+        steps: [
+          "Chill a rocks glass in the freezer for 10 minutes.",
+          "Pour the gin, Campari and vermouth into a mixing glass and fill it with ice.",
+          "Stir smoothly for 25 to 30 seconds. The ice chills the drink and adds the water it needs.",
+          "Put one large ice cube in the cold glass and strain the drink over it.",
+          "Hold the orange peel over the glass, coloured side down, and squeeze to spray its oils on the surface.",
+          "Rub the peel around the rim and drop it in."
+        ]
+      },
+      {
+        name: "Freezer batch", makes: [6, "drink", "drinks"],
+        items: [
+          [180, "ml", "London dry gin", 1],
+          [180, "ml", "Campari", 1],
+          [180, "ml", "sweet red vermouth", 1],
+          [100, "ml", "cold filtered water"],
+          [null, "", "large ice cubes, to serve"],
+          [6, "", "wide strips of orange peel, to garnish"]
+        ],
+        steps: [
+          "Pour the gin, Campari, vermouth and water into a clean 750 ml bottle. The water replaces what melting ice would add.",
+          "Seal, turn the bottle a few times to mix, and leave some space at the top.",
+          "Freeze overnight. It turns thick and very cold. If it goes slushy, let it stand for a few minutes.",
+          "Put a large ice cube in each glass and pour about 105 ml per drink.",
+          "Squeeze an orange peel over each glass and drop it in."
+        ]
+      }
+    ],
+    tools: ["Mixing glass or large jar", "Long spoon", "Strainer", "Jigger", "Vegetable peeler"],
+    guide: [
+      ["Gin", "Pick a juniper-led London dry such as Tanqueray or Beefeater. Soft, floral gins get lost behind Campari."],
+      ["Campari", "It gives the colour and the bitterness. Aperol makes a lighter, sweeter drink that is no longer quite a Negroni."],
+      ["Sweet vermouth", "Cocchi di Torino is rich, Martini Rosso lighter. Vermouth is a wine, so keep it in the fridge once open and finish it within a month or two."],
+      ["Orange", "Use a firm, unwaxed orange. Take a wide strip of peel with as little white pith as you can."]
+    ],
+    notes: [
+      ["Too bitter", "Move to 45 ml gin, 22.5 ml Campari and 30 ml vermouth. It keeps the character and softens the edge."],
+      ["Variations", "Swap the gin for bourbon to make a Boulevardier, or for sparkling wine, poured last, to make a Sbagliato."],
+      ["Better ice", "Freeze water in a silicone mould for large cubes. They melt slowly, so the last sip is as good as the first."]
+    ],
+    videos: [
+      ["JFggu73t9gA", "How To Make a Negroni Cocktail Home | Pro | Expert", "Vlad SlickBartender", "4:01"],
+      ["Y4LH0FQlU8Q", "Jamie's Classic Cocktails | The Negroni", "Jamie Oliver", "3:09"],
+      ["nh_3suGRbN8", "How to Make a Negroni | Cocktail Recipes", "Howcast", "3:37"]
     ]
   }
 ];
