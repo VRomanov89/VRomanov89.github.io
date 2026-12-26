@@ -66,6 +66,53 @@ const RECIPES = [
     ]
   },
   {
+    id: "baked-brie", kind: "food", course: "Appetizer",
+    title: "Baked brie with jam and walnuts",
+    intro: "A whole wheel of brie, warmed until molten under jam and toasted walnuts. Five minutes of work, and people gather around it.",
+    photo: { src: "img/baked-brie.jpg", focus: "50% 45%", alt: "Wheel of brie topped with walnuts and red pomegranate seeds, with honey running down the side", by: "Compagnons", link: "https://unsplash.com/photos/white-and-red-ice-cream-UJeMYMz6hUM", note: "Pictured with honey and pomegranate in place of jam" },
+    facts: [["Time", "25 min"], ["Serves", "6 to 8 as an appetizer"], ["Oven", "175 °C (350 °F)"]],
+    makes: [1, "wheel", "wheels"],
+    versions: [
+      {
+        name: "Baked", total: "About 25 min",
+        items: [
+          [350, "g", "whole brie, with the rind on"],
+          [3, "tbsp", "jam, such as fig, raspberry or apricot"],
+          [40, "g", "walnuts, roughly chopped"],
+          [1, "", "baguette, sliced, or a box of plain crackers"],
+          [null, "", "a pinch of flaky salt, to finish"]
+        ],
+        plan: [["Top the cheese", 5, 1], ["Bake", 15, 0], ["Rest", 5, 0]],
+        steps: [
+          "Heat the oven to 175 °C (350 °F) with a rack in the middle.",
+          "Unwrap the brie completely, including any paper underneath. Leave the rind on, since it holds the melted cheese in.",
+          "Set it in a small ovenproof dish, or on a baking sheet lined with parchment. Lightly score the top in a crosshatch so the jam sinks in.",
+          "Stir the jam to loosen it and spread it over the top, stopping just short of the edge. Press the walnuts into the jam.",
+          "Bake for 10 to 15 minutes. Start checking at 10. It is ready when the sides feel very soft and the walnuts smell toasted.",
+          "Toast the baguette slices in the same oven for the last 5 to 8 minutes, if there is room.",
+          "Rest for 5 minutes so the cheese thickens slightly. Add the salt, cut one small wedge so it starts to flow, and serve right away."
+        ]
+      }
+    ],
+    tools: ["Small ovenproof dish or lined baking sheet", "Sharp knife", "Spoon or cheese knife for serving"],
+    guide: [
+      ["Brie", "Buy a whole wheel, not a wedge, which would leak out of its cut sides. A mild supermarket brie melts best. For a small 200 g wheel or a camembert, use half the topping and check after 8 minutes."],
+      ["Jam", "Fig is the classic. Raspberry or sour cherry cuts through the richness best, and apricot is milder. Choose one that is more fruity than sweet."],
+      ["Walnuts", "One wheel takes about ⅓ cup. Taste one first, because old walnuts turn bitter. Pecans or almonds work just as well."],
+      ["For dipping", "Toasted baguette holds the most cheese. Sliced apple or pear adds something fresh and crisp."]
+    ],
+    notes: [
+      ["Getting ahead", "Top the brie up to a day before, cover it and keep it in the fridge. Bake it straight from cold and allow about 5 minutes more."],
+      ["If it bursts or firms up", "Baking too long splits the rind. If the cheese sets on the table, 3 to 5 minutes back in the oven loosens it."],
+      ["Guests and leftovers", "Tell guests it contains nuts and dairy. Health Canada advises avoiding soft cheeses like brie during pregnancy, even pasteurized ones, so have another option ready. Refrigerate leftovers within 2 hours and eat them within 2 days."]
+    ],
+    videos: [
+      ["DhSFaL29VPo", "Baked Brie with Jam and Nuts in 15 Minutes", "The Mediterranean Dish", "4:55"],
+      ["40m4_emUrTY", "How to Make Baked Brie", "Preppy Kitchen", "6:29"],
+      ["X2FE9PavSsQ", "French Baked Brie with Cranberries, Walnuts and Honey", "Recipe30", "2:53"]
+    ]
+  },
+  {
     id: "espresso-martini", kind: "drinks", course: "After dinner",
     title: "Espresso martini",
     intro: "Vodka, fresh coffee and coffee liqueur, shaken hard until it wears a thick, creamy foam.",
