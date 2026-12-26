@@ -208,23 +208,21 @@ const RECIPES = [
         ]
       },
       {
-        name: "Egg-free",
+        name: "No egg",
         items: [
           [45, "ml", "amaretto", 1],
           [22.5, "ml", "cask-strength bourbon", 1],
           [30, "ml", "lemon juice, freshly squeezed and strained"],
           [5, "ml", "rich simple syrup"],
-          [20, "ml", "aquafaba, the liquid from unsalted canned chickpeas"],
           [null, "", "ice, for shaking and serving"],
-          [1, "", "lemon twist and brandied cherry, to garnish"]
+          [1, "", "lemon twist or cherry, to garnish"]
         ],
         steps: [
-          "Put the amaretto, bourbon, lemon juice, syrup and aquafaba in a shaker with no ice.",
-          "Seal it firmly and shake hard for 20 seconds. Aquafaba needs a little longer than egg white to foam.",
-          "Fill the shaker two-thirds full with ice and shake again for 12 to 15 seconds, until very cold.",
-          "Fill a rocks glass with fresh ice, ideally one large cube.",
-          "Strain through the shaker’s strainer and a fine sieve, tapping out the last of the foam.",
-          "Twist the lemon peel over the glass to spray its oils, then drop it in with the cherry."
+          "Measure the amaretto, bourbon, lemon juice and syrup into a shaker.",
+          "Fill the shaker two-thirds full with ice and shake hard for 15 seconds, until frosted.",
+          "Fill a rocks glass with fresh ice, ideally one large cube, and strain the drink in.",
+          "Twist the lemon peel over the glass to spray its oils, then drop it in, or add a cherry.",
+          "Serve right away. Without egg there is no foam on top, but the flavour is nearly the same."
         ]
       }
     ],
@@ -238,7 +236,7 @@ const RECIPES = [
     ],
     notes: [
       ["Too sweet or too sharp", "Amaretto brands vary. Leave out the syrup first and taste, then add it back a little at a time."],
-      ["Serving egg white", "Tell guests it is there. Offer the egg-free version to anyone who is pregnant, has an egg allergy or has a weakened immune system."],
+      ["Serving egg white", "Tell guests it is there. Offer the no-egg version to anyone who is pregnant, has an egg allergy or has a weakened immune system."],
       ["Making several", "Mix everything except the egg white and ice a few hours ahead and chill it. Add the egg white per round and shake two at a time."]
     ],
     videos: [
