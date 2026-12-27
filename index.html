@@ -100,6 +100,7 @@ header a{display:inline-flex;align-items:center;min-height:48px;text-decoration:
 <style>
 .head{background:var(--red);color:#fff}.head p{margin-top:12px;font-size:19px}.head :focus-visible{outline-color:#fff}
 #q{font:inherit;width:100%;max-width:460px;min-height:48px;padding:0 14px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);margin-bottom:28px}
+.grp{margin:0 0 28px;padding-top:14px;border-top:4px solid var(--rt)}.item+.grp{margin-top:64px}
 .item{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px 44px;align-items:center;text-decoration:none;padding-bottom:32px;margin-bottom:32px;border-bottom:1px solid var(--line)}
 .item svg{width:100%;height:auto}.item img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}.item h2{margin:6px 0 12px}.item:hover h2{color:var(--rt)}@media(max-width:680px){.item{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -157,14 +158,15 @@ $('xp').innerHTML=[
 const ART='<svg viewBox="0 0 640 380" aria-hidden="true"><path fill="#c4001a" d="M0 0h640v380H0z"/><path fill="#a30016" d="M0 250h640v130H0z"/><ellipse cx="330" cy="292" rx="292" ry="58" fill="#7d0011"/><path d="M50 236h540v34q0 14-14 14H64q-14 0-14-14Z" fill="#2b2b2b"/><path d="M50 236h540v12H50z" fill="#4a4a4a"/><ellipse cx="320" cy="238" rx="236" ry="13" fill="#fff" opacity=".85"/>'+[[172,196,82,62],[468,196,82,62],[320,176,104,80]].map(([x,y,a,b])=>`<ellipse cx="${x+8}" cy="${y+b*.68}" rx="${a}" ry="13" fill="#00000040"/><path d="M${x-a} ${y+b*.3}C${x-a} ${y-b*.75} ${x-a*.5} ${y-b} ${x} ${y-b}S${x+a} ${y-b*.75} ${x+a} ${y+b*.3}C${x+a} ${y+b*.72} ${x+a*.7} ${y+b*.72} ${x} ${y+b*.72}S${x-a} ${y+b*.72} ${x-a} ${y+b*.3}Z" fill="url(#dg)"/><path d="M${x-a*.6} ${y-b*.35}q${a*.2} ${-b*.36} ${a*.55} ${-b*.42}" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/>`).join('')+'</svg>';
 $('hp').innerHTML=ART;
 const pic=r=>r.photo?`<img src="${esc(r.photo.src)}" alt="${esc(r.photo.alt)}" style="object-position:${esc(r.photo.focus||'50% 50%')}">`:ART;
-const KIND={food:['Food','Exact weights, clear steps and a schedule for each recipe.'],drinks:['Drinks','Cocktails to serve to guests, with exact measures.']};
+const KIND={food:['Food','Exact weights, clear steps and a schedule for each recipe.'],drinks:['Drinks','Cocktails and alcohol-free drinks to serve to guests, with exact measures.']};
 let kind='food',cur=null,v=0,n=1;
 const kids=()=>RECIPES.filter(r=>r.kind===kind);
 function list(){
   const all=kids(),q=all.length>3?$('q').value.trim().toLowerCase():'';
   const hit=all.filter(r=>!q||(r.title+' '+r.versions.flatMap(x=>x.items.map(i=>i[2])).join(' ')).toLowerCase().includes(q));
   $('q').hidden=all.length<4;
-  $('cards').innerHTML=hit.map(r=>`<a class="item" href="#${r.id}"><div>${pic(r)}</div><div><span class="soft">${esc(r.course)}, ${esc(r.facts?r.facts[0][1]:r.versions[0].total.toLowerCase())}</span><h2>${esc(r.title)}</h2><p class="soft">${esc(r.intro)}</p><span class="go">View recipe</span></div></a>`).join('');
+  const card=r=>`<a class="item" href="#${r.id}"><div>${pic(r)}</div><div><span class="soft">${esc(r.course)}, ${esc(r.facts?r.facts[0][1]:r.versions[0].total.toLowerCase())}</span><h2>${esc(r.title)}</h2><p class="soft">${esc(r.intro)}</p><span class="go">View recipe</span></div></a>`,free=hit.filter(r=>r.free),rest=hit.filter(r=>!r.free);
+  $('cards').innerHTML=free.length?(rest.length?'<h2 class="grp">Cocktails</h2>'+rest.map(card).join(''):'')+'<h2 class="grp" id="free">Alcohol-free</h2>'+free.map(card).join(''):hit.map(card).join('');
   $('none').hidden=hit.length>0;
   $('nt').textContent=all.length?'No recipes match':'No drinks here yet';
   $('np').textContent=all.length?'Try another name or ingredient.':'The first recipe is coming soon.';
@@ -188,7 +190,7 @@ function ings(){
 const dur=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60:'');
 function ver(){
   const x=cur.versions[v],ml=x.items.filter(i=>i[1]==='ml'),k=mk()[0],rows=x.plan?x.plan.map(([t,m,h])=>[t,m,h,dur(m)]):ml.map(([a,u,t,h])=>[t[0].toUpperCase()+t.split(',')[0].slice(1),a,h,a/k%1?(a/k).toFixed(a/k*2%1?0:1)+' ml':a/k+' ml']),top=Math.max(...rows.map(p=>p[1]));
-  $('pk').textContent=x.plan?'Red is hands-on time. Grey is waiting.':'Per drink, before ice. Red is alcohol.';
+  $('pk').textContent=x.plan?'Red is hands-on time. Grey is waiting.':cur.free?'Per drink, before ice.':'Per drink, before ice. Red is alcohol.';
   $('sw').hidden=cur.versions.length<2;
   $('sw').innerHTML=cur.versions.map((y,i)=>`<button id="s${i}" aria-pressed="${i===v}">${esc(y.name)}</button>`).join('');
   $('ph').textContent=x.plan?`${x.total}, mostly waiting`:'What goes in the glass';

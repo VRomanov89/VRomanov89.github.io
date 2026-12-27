@@ -1,6 +1,7 @@
 // Every recipe on the site lives in this list. To add one, copy a block,
 // give it a new id (letters, digits, hyphens) and edit the text.
 //   kind:     "food" or "drinks"
+//   free:     true for an alcohol-free drink. The Drinks page lists these in their own group.
 //   makes:    how many, and of what. Amounts rescale from this number.
 //   versions: one or more ways to make it. The page shows a switch if there are several.
 //   items:    [amount, unit, name]. Use null for "as needed" items.
@@ -458,6 +459,141 @@ const RECIPES = [
       ["Sd_J_Oky-wU", "GOLD RUSH - Whiskey Sour x Bees Knees (ONLY 3-ingredients!)", "Steve the Bartender", "4:37"],
       ["cw1auKW__v4", "Gold Rush 2 Ways Plus An Easy Hack For Your Sours", "The Educated Barfly", "8:47"],
       ["im0VofhqeZI", "How to Make a Gold Rush Cocktail | Whiskey Guide", "Howcast", "1:48"]
+    ]
+  },
+  {
+    id: "pomegranate-ginger-mule", kind: "drinks", free: true, course: "Tart and spicy",
+    title: "Pomegranate ginger mule",
+    intro: "Deep red pomegranate, fiery ginger beer and fresh lime over ice. It is poured straight into the glass, so it is the easiest drink here to make for a full table.",
+    photo: { src: "img/pomegranate-ginger-mule.jpg", focus: "50% 72%", alt: "Red pomegranate juice splashing in a rocks glass, with a piece of fresh pomegranate behind it", by: "Fatima Tahir", link: "https://unsplash.com/photos/a-glass-with-water-splashing-iZymq8cGVGM", note: "Pictured: pomegranate juice" },
+    facts: [["Time", "2 min"], ["Glass", "Copper mug, rocks or highball, over ice"], ["Alcohol", "None, with alcohol-free ginger beer"]],
+    makes: [1, "drink", "drinks"],
+    versions: [
+      {
+        name: "Classic",
+        items: [
+          [90, "ml", "pomegranate juice, 100% juice, chilled"],
+          [10, "ml", "lime juice, freshly squeezed"],
+          [90, "ml", "ginger beer, alcohol-free, chilled"],
+          [null, "", "ice, to fill the glass"],
+          [1, "", "lime wheel, to garnish"],
+          [null, "", "pomegranate seeds, to garnish (optional)"]
+        ],
+        steps: [
+          "Fill a mug or glass to the top with ice.",
+          "Pour in the pomegranate juice and lime juice, and stir.",
+          "Top slowly with the ginger beer, pouring down the side to keep the bubbles.",
+          "Lift gently once with a spoon to mix. Do not stir hard or it goes flat.",
+          "Add the lime wheel and a few pomegranate seeds, and serve right away."
+        ]
+      }
+    ],
+    tools: ["Jigger or measuring spoons", "Citrus juicer", "Long spoon"],
+    guide: [
+      ["Pomegranate juice", "Look for 100% juice with no added sugar. Pomegranate “cocktails” and blends are sweeter and paler."],
+      ["Ginger beer", "Choose ginger beer over ginger ale, which is sweeter and milder. Check the label: some brands are brewed and contain a little alcohol."],
+      ["Limes", "One juicy lime gives about 30 ml, enough for three drinks. Bottled lime juice tastes flat here."],
+      ["Ice", "Use plenty. A full glass of ice melts more slowly and keeps the drink fizzy."]
+    ],
+    notes: [
+      ["Adjusting the taste", "Ginger beers vary in sweetness. Too sweet? Add 5 ml of lime. Too sharp? Add 5 ml of simple syrup."],
+      ["For a group", "Mix the pomegranate and lime juice in a jug a few hours ahead and chill. Pour 100 ml over ice for each guest, then top with ginger beer."],
+      ["Watch the seeds", "Whole pomegranate seeds are a choking risk for young children, so leave them out of kids’ glasses."]
+    ],
+    videos: [
+      ["cEP0CoiFaZA", "Pomegranate Ginger Mule", "Cooking with Julie Gizzi", "3:38"],
+      ["J3UNpTuXb10", "Pomegranate Gingerelle - Mocktail Recipe by Ruchi Bharani", "Rajshri Food", "2:41"],
+      ["ptqDpJHzJ0Q", "Super REFRESHING Virgin Moscow Mule - EASY Mocktail Recipes", "Chef Abbie Gellman", "1:29"]
+    ]
+  },
+  {
+    id: "virgin-paloma", kind: "drinks", free: true, course: "Grapefruit and lime",
+    title: "Virgin paloma",
+    intro: "The Mexican grapefruit highball without the tequila. Bittersweet, fizzy and pink, with a salted rim that makes it taste like a proper cocktail.",
+    photo: { src: "img/virgin-paloma.jpg", focus: "50% 82%", alt: "Pink grapefruit drink in a rocks glass with a salted rim, a grapefruit wheel, lime and rosemary", by: "Sara Cervera", link: "https://unsplash.com/photos/orange-fruit-on-clear-drinking-glass-F7HkGy4U0fo", note: "Pictured: a similar grapefruit drink with rosemary" },
+    facts: [["Time", "5 min"], ["Glass", "Highball or rocks, salted rim, over ice"], ["Alcohol", "None"]],
+    makes: [1, "drink", "drinks"],
+    versions: [
+      {
+        name: "Classic",
+        items: [
+          [90, "ml", "pink grapefruit juice, chilled"],
+          [15, "ml", "lime juice, freshly squeezed"],
+          [15, "ml", "simple syrup, 1 part sugar to 1 part water"],
+          [90, "ml", "club soda or soda water, chilled"],
+          [null, "", "coarse salt, for the rim"],
+          [null, "", "ice, to fill the glass"],
+          [1, "", "wedge of grapefruit or lime, to garnish"]
+        ],
+        steps: [
+          "Make the syrup: stir equal parts sugar and hot water until clear, then let it cool.",
+          "Spread the salt on a small plate. Rub a cut lime around half the rim of the glass and roll that half in the salt.",
+          "Fill the glass with ice, keeping it clear of the salt.",
+          "Pour in the grapefruit juice, lime juice and syrup, and stir.",
+          "Top with the soda, lift gently once with a spoon, and add the wedge."
+        ]
+      }
+    ],
+    tools: ["Jigger or measuring spoons", "Citrus juicer", "Small plate for the salt", "Long spoon"],
+    guide: [
+      ["Grapefruit juice", "Pink or red is sweeter and gives the colour. Fresh is best, and one large grapefruit usually fills two drinks. Unsweetened carton juice also works."],
+      ["Club soda", "Club soda, soda water and plain sparkling water all work. Tonic is different: it is sweet and bitter."],
+      ["Salt", "Coarse kosher or sea salt. Fine table salt sticks too thickly and takes over."],
+      ["Simple syrup", "Half a cup of sugar and half a cup of water makes enough for about ten drinks. It keeps for about two weeks in the fridge."]
+    ],
+    notes: [
+      ["Tell your guests", "Grapefruit can react badly with some medicines, sometimes seriously. Say it is in the drink. Anyone on medication should check with a pharmacist first."],
+      ["Adjusting the taste", "Grapefruits vary a lot. Too bitter? Add 5 ml of syrup and a tiny pinch of salt. Too sweet? Add 5 ml of lime."],
+      ["For a group", "Mix the juices and syrup in a jug a few hours ahead and chill. Salt the rims early too. Add ice and soda only when you serve."]
+    ],
+    videos: [
+      ["EgFimfj-A3E", "Mother’s Day Inspired Virgin Paloma Mocktail Recipe", "Drinks and More", "4:02"],
+      ["8PHH--6ST8E", "How to Make a Paloma (Non-alcoholic)", "Cocktail Connoisseurs", "1:57"],
+      ["7LfE1DWaank", "How to make a Virgin Paloma Mocktail", "Wine World Inc", "0:45"]
+    ]
+  },
+  {
+    id: "espresso-no-tini", kind: "drinks", free: true, course: "Coffee",
+    title: "Espresso no-tini",
+    intro: "An espresso martini without the alcohol, based on Italy’s caffè shakerato. Just hot espresso, a little syrup and a hard shake, which builds the foam on its own.",
+    photo: { src: "img/espresso-no-tini.jpg", focus: "50% 32%", alt: "Coffee cocktail with a thick golden foam and three coffee beans in a coupe glass on a black napkin", by: "Nima Naseri", link: "https://unsplash.com/photos/a-drink-sitting-on-top-of-a-table-next-to-a-metal-grate-Jg8qNgt71OI", note: "Pictured: an espresso martini, which looks much the same" },
+    facts: [["Time", "5 min"], ["Glass", "Chilled coupe or martini"], ["Alcohol", "None. Contains a double espresso"]],
+    makes: [1, "drink", "drinks"],
+    versions: [
+      {
+        name: "Classic",
+        items: [
+          [60, "ml", "espresso, freshly made and hot, one double shot per drink"],
+          [10, "ml", "simple syrup, 1 part sugar to 1 part water"],
+          [null, "", "ice, to fill the shaker"],
+          [3, "", "coffee beans, to garnish"]
+        ],
+        steps: [
+          "Put the glass in the freezer while you work.",
+          "Fill a metal shaker three-quarters full with ice.",
+          "Brew the espresso and pour it over the ice straight away, with the syrup. Fresh, hot coffee gives the best foam.",
+          "Close the shaker firmly and hold the lid down. Shake hard for 30 seconds, until the metal is frosted.",
+          "Open it carefully and strain into the cold glass, tapping out the last of the foam.",
+          "Wait a few seconds for the foam to settle, then float three coffee beans on top."
+        ]
+      }
+    ],
+    tools: ["Metal cocktail shaker", "Strainer", "Espresso machine, capsule machine or moka pot", "Jigger or measuring spoons"],
+    guide: [
+      ["Coffee", "A medium or dark roast gives chocolate notes and a thick foam. Very light roasts can taste sour when cold."],
+      ["No espresso machine?", "Strong moka pot coffee works, with a thinner foam. Regular drip coffee is too weak."],
+      ["Simple syrup", "Use syrup, not sugar, which will not dissolve well in the cold. Maple syrup also works."],
+      ["Ice", "Large, hard cubes straight from the freezer. Wet or small ice waters the coffee down."]
+    ],
+    notes: [
+      ["Serving it at night", "Each drink has the caffeine of a double espresso. Decaf espresso works the same way for late evenings."],
+      ["Use metal, not glass", "Hot coffee on ice can crack a glass jar. Use a metal shaker, and open it slowly in case pressure has built up."],
+      ["For a group", "Shake one or two drinks at a time and serve at once, because the foam fades within minutes. Make the syrup and chill the glasses ahead."]
+    ],
+    videos: [
+      ["JGi1zwLOL1A", "The Non-Alcoholic Espresso Martini for Daytime: ESPRESSO SHAKERATO!", "DAN FELLOWS | creative drinks", "9:45"],
+      ["XYUuot8lJAY", "The Caffe Shakerato - Three Recipes", "James Hoffmann", "13:42"],
+      ["TjyKO5G5oxs", "Caffe Shakerato: Classic vs Chemist", "Cocktail Chemistry", "5:46"]
     ]
   }
 ];
