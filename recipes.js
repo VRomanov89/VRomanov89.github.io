@@ -2,6 +2,7 @@
 // give it a new id (letters, digits, hyphens) and edit the text.
 //   kind:     "food" or "drinks"
 //   free:     true for an alcohol-free drink. The Drinks page lists these in their own group.
+//   saq:      which bottle groups from SAQ (below) to show on the page.
 //   makes:    how many, and of what. Amounts rescale from this number.
 //   versions: one or more ways to make it. The page shows a switch if there are several.
 //   items:    [amount, unit, name]. Use null for "as needed" items.
@@ -9,6 +10,45 @@
 //   Optional: photo (src, focus point, alt, by, link, note), facts, tools, guide (choosing ingredients),
 //   videos ([YouTube id, title, channel, length]). Without a plan, the page charts
 //   the drink by volume; a 1 at the end of an ingredient marks it as alcohol.
+// Bottles to buy at the SAQ, shared by the drinks. Each recipe lists the groups it needs in "saq".
+//   items: [SAQ code, name, size, price, note]. Prices and stock were checked on SAQ_DATE.
+const SAQ_DATE = "January 2, 2027";
+const SAQ = {
+  vodka: { title: "Vodka", note: "For mixing, a low-priced vodka is all you need. These three are all 40%.", items: [
+    ["15692038", "Les Subversifs -25", "750 ml", "$24.30", "Cheapest 750 ml vodka at the SAQ"],
+    ["90472", "Kamouraska", "750 ml", "$24.95"],
+    ["135566", "Polar Ice", "750 ml", "$25.90"]] },
+  coffee: { title: "Coffee liqueur", note: "Either one works. Kahlúa is the one this recipe is written for.", items: [
+    ["577957", "Kahlúa", "750 ml", "$33.50"],
+    ["630913", "Tia Maria", "750 ml", "$32.75", "Cheapest of these"]] },
+  amaretto: { title: "Amaretto", note: "Avril is made in Québec from almonds and nuts, with maple, so keep it away from guests with a nut allergy.", items: [
+    ["2253", "Disaronno Originale", "750 ml", "$36.25", "Cheapest of these"],
+    ["13673941", "Avril Amaretto, Distillerie Mariana", "750 ml", "$39.00"]] },
+  whisky: { title: "Whisky, in place of bourbon", note: "The SAQ stopped selling American bourbon in March 2025. Canadian whisky is the closest swap, in the same amount. Rye is a little drier and spicier.", items: [
+    ["12592980", "Canadian Club 100% Rye", "750 ml", "$31.75", "40%, cheapest of these"],
+    ["15609361", "Gibson’s Finest Bold 8 years", "750 ml", "$34.50", "46%, in stores only"],
+    ["12538431", "Lot No. 40 Rye", "750 ml", "$43.00", "43%, best for an old fashioned"]] },
+  strong: { title: "Whisky, in place of bourbon", note: "The SAQ stopped selling American bourbon in March 2025. These Canadian whiskies are not cask strength, so use 30 ml per drink.", items: [
+    ["15609361", "Gibson’s Finest Bold 8 years", "750 ml", "$34.50", "46%, in stores only"],
+    ["12592980", "Canadian Club 100% Rye", "750 ml", "$31.75", "40%, cheapest of these"]] },
+  gin: { title: "Dry gin", note: "All three are led by juniper, which is what a Negroni needs.", items: [
+    ["1040", "Gordon’s", "750 ml", "$27.75", "Cheapest of these"],
+    ["570", "Beefeater", "750 ml", "$28.55"],
+    ["2691", "Tanqueray", "750 ml", "$33.50"]] },
+  campari: { title: "Campari", note: "There is no real substitute in this drink.", items: [
+    ["277954", "Campari", "750 ml", "$35.50"]] },
+  red: { title: "Sweet red vermouth", note: "Martini comes in 1 L here and still costs less than the 750 ml bottle.", items: [
+    ["11401352", "Martini Rosso", "1 L", "$16.95", "Cheapest of these"],
+    ["11229492", "Dolin Vermouth de Chambéry", "750 ml", "$19.50", "In stores only"]] },
+  dry: { title: "Dry vermouth", note: "Keep it in the fridge once open.", items: [
+    ["12636882", "Noilly Prat Extra Dry", "750 ml", "$17.95"]] },
+  wine: { title: "Dry red wine", note: "You need only a splash, so serve the rest with dinner.", items: [
+    ["430611", "Trapiche Malbec Réserve", "750 ml", "$14.95"],
+    ["860429", "Norton Barrel Select Malbec", "750 ml", "$14.95"]] },
+  lychee: { title: "Lychee liqueur", note: "Not needed for the “No liqueur” version.", items: [
+    ["10864700", "Soho", "750 ml", "$32.00", "Cheapest of these"],
+    ["14947377", "Humble Litchi, Distillerie du Quai", "750 ml", "$36.25", "Made in Québec"]] }
+};
 const RECIPES = [
   {
     id: "pizza-dough", kind: "food", course: "Dough",
@@ -114,7 +154,7 @@ const RECIPES = [
     ]
   },
   {
-    id: "espresso-martini", kind: "drinks", course: "After dinner",
+    id: "espresso-martini", kind: "drinks", saq: ["vodka", "coffee"], course: "After dinner",
     title: "Espresso martini",
     intro: "Vodka, fresh coffee and coffee liqueur, shaken hard until it wears a thick, creamy foam.",
     photo: { src: "img/espresso-martini.jpg", focus: "50% 4%", alt: "Espresso martini with thick pale foam and coffee beans, on a wooden bar", by: "Kike Salazar N", link: "https://unsplash.com/photos/clear-wine-glass-with-black-liquid-sui13fYo_NM" },
@@ -181,7 +221,7 @@ const RECIPES = [
     ]
   },
   {
-    id: "amaretto-sour", kind: "drinks", course: "Sweet and sour",
+    id: "amaretto-sour", kind: "drinks", saq: ["amaretto", "strong"], course: "Sweet and sour",
     title: "Amaretto sour",
     intro: "Almond liqueur sharpened with fresh lemon and strong bourbon, under a silky foam. Based on bartender Jeffrey Morgenthaler’s version.",
     photo: { src: "img/amaretto-sour.jpg", focus: "50% 38%", alt: "Amber sour cocktail with white foam and citrus peel in a cut rocks glass", by: "Poul Hoang", link: "https://unsplash.com/photos/a-close-up-of-a-drink-on-a-table-1Q1XtVgzo0I", note: "Pictured: a whiskey sour, its close relative" },
@@ -247,7 +287,7 @@ const RECIPES = [
     ]
   },
   {
-    id: "negroni", kind: "drinks", course: "Before dinner",
+    id: "negroni", kind: "drinks", saq: ["gin", "campari", "red"], course: "Before dinner",
     title: "Negroni",
     intro: "Equal parts gin, Campari and sweet vermouth. Bitter, bright and strong, with nothing to shake.",
     photo: { src: "img/negroni.jpg", focus: "50% 72%", alt: "Red Negroni with a wide orange peel in a cut-crystal glass on a copper bar cart", by: "Sebastian Coman Photography", link: "https://unsplash.com/photos/clear-drinking-glass-with-orange-juice-on-brown-wooden-table-hVJB7h_IBco" },
@@ -310,7 +350,7 @@ const RECIPES = [
     ]
   },
   {
-    id: "new-york-sour", kind: "drinks", course: "Tart and layered",
+    id: "new-york-sour", kind: "drinks", saq: ["whisky", "wine"], course: "Tart and layered",
     title: "New York sour",
     intro: "A bourbon sour with a band of red wine floating on top. It looks like bar work, but the trick is just a spoon. No egg needed.",
     photo: { src: "img/new-york-sour.jpg", focus: "50% 60%", alt: "Layered amber and red cocktail with foam and a dried citrus slice, in sunlight", by: "mae black", link: "https://unsplash.com/photos/a-small-glass-with-a-orange-slice-in-it-RTjwzhkoJqo", note: "Pictured with egg-white foam, which this recipe leaves out" },
@@ -356,7 +396,7 @@ const RECIPES = [
     ]
   },
   {
-    id: "old-fashioned", kind: "drinks", course: "Strong and smooth",
+    id: "old-fashioned", kind: "drinks", saq: ["whisky"], course: "Strong and smooth",
     title: "Old fashioned",
     intro: "Bourbon, a touch of sweetness and bitters, stirred cold over one big cube. Maple syrup dissolves instantly and suits the whiskey.",
     photo: { src: "img/old-fashioned.jpg", focus: "50% 22%", alt: "Amber cocktail with ice and a curl of orange peel in a rocks glass on a wooden table", by: "Tomi Saputra", link: "https://unsplash.com/photos/a-dark-amber-cocktail-with-orange-peel-garnish-NFaDWUXM3mU" },
@@ -418,7 +458,7 @@ const RECIPES = [
     ]
   },
   {
-    id: "gold-rush", kind: "drinks", course: "Honey and lemon",
+    id: "gold-rush", kind: "drinks", saq: ["whisky"], course: "Honey and lemon",
     title: "Gold rush",
     intro: "A whiskey sour made with honey instead of sugar. Three ingredients, no egg, and a rounder, richer taste. Created by T.J. Siegal at New York’s Milk & Honey bar.",
     photo: { src: "img/gold-rush.jpg", focus: "50% 8%", alt: "Pale gold cocktail in a cut-crystal glass with a lemon twist, on a small wooden board", by: "Jonathan Borba", link: "https://unsplash.com/photos/a-glass-of-lemonade-sitting-on-top-of-a-table-YlAvkvZ-3jc", note: "Pictured: a similar lemon drink" },
@@ -459,6 +499,72 @@ const RECIPES = [
       ["Sd_J_Oky-wU", "GOLD RUSH - Whiskey Sour x Bees Knees (ONLY 3-ingredients!)", "Steve the Bartender", "4:37"],
       ["cw1auKW__v4", "Gold Rush 2 Ways Plus An Easy Hack For Your Sours", "The Educated Barfly", "8:47"],
       ["im0VofhqeZI", "How to Make a Gold Rush Cocktail | Whiskey Guide", "Howcast", "1:48"]
+    ]
+  },
+  {
+    id: "lychee-martini", kind: "drinks", saq: ["vodka", "lychee", "dry"], course: "Fruity and floral",
+    title: "Lychee martini",
+    intro: "Floral lychee and cold vodka, kept crisp with fresh lime and a little dry vermouth. One can of lychees gives you both the syrup and the garnish.",
+    photo: { src: "img/lychee-martini.jpg", focus: "50% 55%", alt: "Cloudy lychee drink in a cut glass with a red flower on top, surrounded by fresh lychees on burlap", by: "Anirudha Rasane", link: "https://unsplash.com/photos/strawberries-on-brown-woven-basket-t0evqPJBFFE", note: "Pictured: a glass of lychee juice" },
+    facts: [["Time", "5 min"], ["Glass", "Chilled coupe or martini"], ["Strength", "About 1.5 standard drinks"]],
+    makes: [1, "drink", "drinks"],
+    versions: [
+      {
+        name: "With liqueur",
+        items: [
+          [45, "ml", "vodka", 1],
+          [22, "ml", "lychee liqueur, such as Soho", 1],
+          [22, "ml", "lychee syrup, from the can"],
+          [15, "ml", "lime juice, freshly squeezed"],
+          [7, "ml", "dry vermouth", 1],
+          [null, "", "small pinch of salt"],
+          [null, "", "ice, to fill the shaker"],
+          [2, "", "canned lychees, to garnish"]
+        ],
+        steps: [
+          "Put the glass in the freezer for 10 minutes. Drain the lychees and keep the syrup.",
+          "Fill a shaker with ice. Add the vodka, liqueur, lychee syrup, lime juice, vermouth and salt.",
+          "Shake hard for 15 to 20 seconds, until the shaker is frosted.",
+          "Strain through a fine sieve into the cold glass.",
+          "Pat the lychees dry, thread them on a pick and rest it in the glass."
+        ]
+      },
+      {
+        name: "No liqueur",
+        items: [
+          [60, "ml", "vodka", 1],
+          [30, "ml", "lychee syrup, from the can"],
+          [15, "ml", "lime juice, freshly squeezed"],
+          [7, "ml", "dry vermouth", 1],
+          [null, "", "small pinch of salt"],
+          [null, "", "ice, to fill the shaker"],
+          [2, "", "canned lychees, to garnish"]
+        ],
+        steps: [
+          "Put the glass in the freezer for 10 minutes. Drain the lychees and keep the syrup.",
+          "Fill a shaker with ice. Add the vodka, lychee syrup, lime juice, vermouth and salt.",
+          "Shake hard for 15 to 20 seconds, until the shaker is frosted.",
+          "Strain through a fine sieve into the cold glass.",
+          "Pat the lychees dry, thread them on a pick and rest it in the glass. This version is a little less fragrant."
+        ]
+      }
+    ],
+    tools: ["Cocktail shaker", "Strainer", "Fine sieve", "Jigger", "Citrus juicer", "Cocktail picks"],
+    guide: [
+      ["Vodka", "Any clean 40% vodka works. Lychee leads the flavour, so there is no need for an expensive bottle."],
+      ["Canned lychees", "Buy them in syrup, not juice or water. You will find them in Asian grocery stores and many supermarkets."],
+      ["Lime", "Squeeze it the same day. It is what stops this drink from tasting like candy. Lemon also works."],
+      ["Dry vermouth", "A small amount gives a cleaner finish. Use dry white vermouth, not sweet red."]
+    ],
+    notes: [
+      ["Adjusting the taste", "Can syrups vary a lot. Too sweet? Add 5 ml of lime. Too sharp? Add 5 ml of lychee syrup."],
+      ["For a group", "Mix everything except the ice and garnish in a jug a few hours ahead and chill. Shake two drinks at a time with fresh ice."],
+      ["Check the garnish", "Use pitted lychees. If you use fresh ones, peel them and take out the seed, which should not be eaten."]
+    ],
+    videos: [
+      ["jiEP-J2puuE", "a LYCHEE MARTINI Cocktail that actually tastes good + 4 UPGRADES", "Steve the Barman", "8:30"],
+      ["PEFkPZN2idA", "How to Make the PERFECT Lychee Martini", "Angel Wong's Kitchen", "6:08"],
+      ["MUSJ54NaWV8", "How to Make a Lychee Martini Cocktail", "Grey Goose Vodka", "1:52"]
     ]
   },
   {
